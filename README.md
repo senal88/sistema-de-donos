@@ -17,6 +17,12 @@ claude plugin marketplace add manualdedonos/sistema-de-donos
 claude plugin install sistema-de-donos@sistema-de-donos
 ```
 
+## Instalar no Maestro (Skills › Instalar via URL)
+
+Cole `https://github.com/manualdedonos/sistema-de-donos`. O `SKILL.md` da raiz é o índice do sistema (gerado por `scripts/gerar.py`) e aponta para as skills completas em `plugins/sistema-de-donos/skills/`.
+
+Para instalar uma skill sozinha, use `https://github.com/manualdedonos/sistema-de-donos/tree/main/plugins/sistema-de-donos/skills/<id>`.
+
 ## Publicar versão nova
 
 Altere `version` em `plugins/sistema-de-donos/.claude-plugin/plugin.json` a cada release. Sem mudar a versão, quem já instalou não recebe a mudança.

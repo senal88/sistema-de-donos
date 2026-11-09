@@ -49,6 +49,40 @@ Responda em português, em tom direto e acolhedor:
 os.makedirs(os.path.join(pasta_skills, "boas-vindas"), exist_ok=True)
 open(os.path.join(pasta_skills, "boas-vindas", "SKILL.md"), "w", encoding="utf-8").write(boas_vindas)
 
+# SKILL.md na raiz: porta de entrada para instaladores que exigem um SKILL.md na raiz do repositório
+# (ex.: "Instalar via URL" do Maestro). Roteia para as skills de plugins/sistema-de-donos/skills/<id>/.
+caminho = "plugins/sistema-de-donos/skills"
+linhas_raiz = []
+for area in cat["areas"]:
+    itens = [s for s in cat["skills"] if s["area"] == area]
+    if not itens:
+        continue
+    linhas_raiz.append(f"**{area}**")
+    linhas_raiz += [f"- `{s['id']}` ({s['nome']}): {s['paraQue']}" + (f" [só no {s['onde']} no computador]" if s.get("onde") else "") for s in itens]
+    linhas_raiz.append("")
+descricao_raiz = ("Sistema de Donos, do Manual de Donos: " + str(len(cat["skills"])) + " skills para o empresário, em "
+                  + ", ".join(a.lower() for a in cat["areas"])
+                  + ". Use quando o usuário disser \"sistema de donos\", \"manual de donos\", pedir para testar o sistema "
+                  "ou pedir algo que uma das skills abaixo resolve; escolha a skill certa e siga o SKILL.md dela.")
+raiz = f"""---
+name: sistema-de-donos
+description: {descricao_raiz}
+---
+
+# Sistema de Donos (versão {versao})
+
+Responda em português, em tom direto e acolhedor. Este SKILL.md é o índice: cada skill completa, com seus
+`references/`, `assets/` e `scripts/`, está em `{caminho}/<id>/`.
+
+## Como usar
+1. Se o pedido for "testar o sistema de donos", confirme a versão {versao} e as {len(cat['skills'])} skills, liste-as por área e dê um exemplo de pedido: "{cat['skills'][0]['exemplo']}"
+2. Caso contrário, escolha a skill da lista abaixo que resolve o pedido, **leia** `{caminho}/<id>/SKILL.md` por inteiro e siga as instruções dele, abrindo os arquivos de `references/` que ele mandar ler. Não responda de memória.
+3. Se nenhuma servir, diga isso e mostre as áreas.
+
+## Skills
+{chr(10).join(linhas_raiz)}"""
+open(os.path.join(RAIZ, "SKILL.md"), "w", encoding="utf-8").write(raiz)
+
 campos = ("nome", "area", "paraQue", "exemplo", "onde")
 skills_js = [{k: s[k] for k in campos if k in s} for s in cat["skills"]]
 js = ("// Gerado por scripts/gerar.py a partir de catalogo.json. Não edite à mão.\n"
