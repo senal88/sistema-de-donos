@@ -173,6 +173,16 @@
       ]
     },
     {
+      "id": "dre-de-donos",
+      "nome": "DRE de Donos",
+      "area": "Finanças",
+      "paraQue": "Monta a DRE do último mês em um painel editável, com indicadores e plano de ação.",
+      "exemplo": "Monta a minha DRE do mês passado.",
+      "referencias": [
+        "guia-de-voz-manual-de-donos.md"
+      ]
+    },
+    {
       "id": "criador-agente-vendas-manualdedonos",
       "nome": "Criador de Agentes de Vendas",
       "area": "Vendas e marketing",
