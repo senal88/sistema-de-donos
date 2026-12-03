@@ -1,5 +1,5 @@
 {
-  "_leia": "Fonte única das skills do Sistema de Donos. Depois de editar, rode: python3 scripts/gerar.py (gera a skill boas-vindas e o site/catalogo.js).",
+  "_leia": "Fonte única das skills do Sistema de Donos. Depois de editar, rode: python3 scripts/gerar.py (gera a skill boas-vindas e o site/catalogo.js). Plugin com várias skills: a porta de entrada lista as outras em \"partes\"; na página da Waid vira um card só e o .zip leva todas.",
   "areas": [
     "Estratégia",
     "Vendas e marketing",
@@ -173,6 +173,16 @@
       ]
     },
     {
+      "id": "dre-de-donos",
+      "nome": "DRE de Donos",
+      "area": "Finanças",
+      "paraQue": "Monta a DRE do último mês fechado e entrega um painel editável com a análise de CFO e as ações por ordem de impacto.",
+      "exemplo": "Monta a DRE do meu negócio do mês passado.",
+      "referencias": [
+        "guia-de-voz-manual-de-donos.md"
+      ]
+    },
+    {
       "id": "criador-agente-vendas-manualdedonos",
       "nome": "Criador de Agentes de Vendas",
       "area": "Vendas e marketing",
@@ -200,6 +210,16 @@
       ]
     },
     {
+      "id": "consultora-fim-escala-6x1",
+      "nome": "Sistema da 6x1",
+      "area": "Pessoas e gestão",
+      "paraQue": "Traduz o fim da escala 6x1 para o seu negócio: quanto custa, a Escada da 6x1, a escala nova desenhada e o plano de ação.",
+      "exemplo": "Como fica a escala da minha equipe com o fim da 6x1?",
+      "referencias": [
+        "guia-de-voz-manual-de-donos.md"
+      ]
+    },
+    {
       "id": "consultor-modelo-de-gestao-manualdedonos",
       "nome": "Modelo de Gestão",
       "area": "Pessoas e gestão",
@@ -214,10 +234,12 @@
       "nome": "Máquina de Carrosséis",
       "area": "Vendas e marketing",
       "paraQue": "Do pedido ao post pronto: tema, gancho, carrossel de 10 a 14 slides no formato tweet e legenda, numa página sua para revisar, pôr imagem e baixar em ZIP.",
-      "exemplo": "Quero fazer um carrossel sobre o erro de preço que mais vejo no meu setor."
+      "exemplo": "Quero fazer um carrossel sobre o erro de preço que mais vejo no meu setor.",
+      "partes": ["configurar-maquina", "buscar-temas", "criar-hooks", "storyteller-carrossel"]
     },
     {
       "id": "configurar-maquina",
+      "vitrine": false,
       "nome": "Máquina de Carrosséis: configurar",
       "area": "Vendas e marketing",
       "paraQue": "Setup de uma vez: seu nome, @, foto e público, e publica a sua página da Máquina.",
@@ -225,6 +247,7 @@
     },
     {
       "id": "buscar-temas",
+      "vitrine": false,
       "nome": "Máquina de Carrosséis: temas",
       "area": "Vendas e marketing",
       "paraQue": "Três temas de carrossel para o seu público, com ângulo e gancho provisório.",
@@ -232,6 +255,7 @@
     },
     {
       "id": "criar-hooks",
+      "vitrine": false,
       "nome": "Máquina de Carrosséis: ganchos",
       "area": "Vendas e marketing",
       "paraQue": "Cinco ganchos para o primeiro slide, cada um num método diferente, com nota e recomendação.",
@@ -239,6 +263,7 @@
     },
     {
       "id": "storyteller-carrossel",
+      "vitrine": false,
       "nome": "Máquina de Carrosséis: escrever",
       "area": "Vendas e marketing",
       "paraQue": "Escreve o carrossel completo e a legenda e grava na sua Máquina.",
